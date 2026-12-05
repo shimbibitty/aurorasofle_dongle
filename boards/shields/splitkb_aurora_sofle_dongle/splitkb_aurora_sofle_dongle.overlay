@@ -56,5 +56,8 @@
         segment-remap;
         com-invdir;
         prechargep = <0x22>;
-	};
+        /* Invert the OLED: black <-> white (driver sends SSD1306_SET_REVERSE_DISPLAY
+         * at init; maps to DT_PROP(node_id, inversion_on)). */
+        inversion-on;
+    };
 };
