@@ -1,7 +1,7 @@
 // ============================================================
 //  splitkb Aurora Sofle v2 — ZMK Keymap
 //  Board:  splitkb Aurora Sofle (left + right)
-//  Layers: 0 MAC_BASE  1 MAC_LOWER 2 MAC_RAISE 3 WIN_BASE 4 WIN_LOWER  5 WIN_RAISE  6 NUMPAD
+//  Layers: 0 MAC  1 M_LOW 2 M_RAISE 3 WIN 4 W_LOW  5 W_RAISE  6 NUMPAD
 //  No RGB
 // ============================================================
 
@@ -13,13 +13,13 @@
 #include <dt-bindings/zmk/outputs.h>
 
 // ── Layer indices ────────────────────────────────────────────
-#define MAC_BASE   0
-#define MAC_LOWER  1
-#define MAC_RAISE  2
-#define WIN_BASE   3
-#define WIN_LOWER  4
-#define WIN_RAISE  5
-#define NUMPAD 	   6
+#define MAC    0
+#define M_LOW  1
+#define M_RAISE 2
+#define WIN    3
+#define W_LOW  4
+#define W_RAISE 5
+#define NUMPAD    6
 
 // ── Convenience aliases ──────────────────────────────────────
 #define XXXXXXX  &none
@@ -27,11 +27,11 @@
 #define TILDESC  &mt TILDE ESC
 #define SHFTENT  &mt RSHFT RETURN
 #define SCREEN   &kp LG(LS(4))
-#define S_LOW_M  &lt 1 SPACE
-#define S_RSE_M  &lt 2 SPACE
-#define S_LOW_W  &lt 4 SPACE
-#define S_RSE_W  &lt 5 SPACE
-#define ENTNUM   &lt 6 RETURN
+#define S_LOW_M  &lt M_LOW SPACE
+#define S_RSE_M  &lt M_RAISE SPACE
+#define S_LOW_W  &lt W_LOW SPACE
+#define S_RSE_W  &lt W_RAISE SPACE
+#define ENTNUM   &lt NUMPAD RETURN
 
 / {
     // ── Combos ──────────────────────────────────────────────
@@ -59,7 +59,7 @@
     keymap {
         compatible = "zmk,keymap";
 
-		// ── Layer 0 — MAC_BASE ────────────────────────────────
+		// ── Layer 0 — MAC ────────────────────────────────
 		//
 		// Control (or Ctrl) ⌃ | Option (or Alt) ⌥ | Command (or Cmd) ⌘ | Fn (Function) or Globe
         //
@@ -75,7 +75,7 @@
         //             │CTRL │ ALT │ GUI │SPC/L│RET/N│    │BSPC │SPC/R│GUI  │ ALT │CTRL │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         mac_base_layer {
-            display-name = "MAC_BASE";
+            display-name = "MAC";
             bindings = <
                 &kp ESC   &kp N1 &kp N2   &kp N3   &kp N4    &kp N5                        &kp N6  &kp N7    &kp N8    &kp N9   &kp N0   &kp BSPC
 				&kp TAB   &kp Q  &kp W    &kp E    &kp R     &kp T                         &kp Y   &kp U     &kp I     &kp O    &kp P    &kp DEL
@@ -86,7 +86,7 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp C_NEXT C_PREV>;
         };
 
-        // ── Layer 1 — MAC_LOWER  (shortcuts, navigation) ─────────────
+        // ── Layer 1 — M_LOW  (shortcuts, navigation) ─────────────
 		//
 		// Control (or Ctrl) ⌃ | Option (or Alt) ⌥ | Command (or Cmd) ⌘ | Fn (Function) or Globe
         //
@@ -102,9 +102,9 @@
         //             │FORCE│ ALT │GUI  │     │RET/N│    │CBSPC│SPC/R│GUI  │ ALT │CTRL │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         mac_lower_layer {
-            display-name = "MAC_LOWER";
+            display-name = "LOWER";
             bindings = <
-				&trans      &none     &tog 3    &none     &none      &none                 		  &none       &none      &none     &none      &kp MINUS  &trans
+				&trans      &none     &tog WIN    &none     &none      &none                 		  &none       &none      &none     &none      &kp MINUS  &trans
 				&kp LG(TAB) &kp LG(Q) &none     &kp PGUP  &none      &none                 		  &none       &kp RC(U)  &kp UP    &none      &none      &trans
 				&none       &kp LG(A) &kp LG(S) &kp PGDN  SCREEN     &none		           		  &kp HOME    &kp LEFT   &kp DOWN  &kp RIGHT  &kp END    &none
 				&trans      &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V)  &trans	&trans	&trans  	  &none       &kp LC(V)  &kp LC(C) &kp LC(X)  &none      &trans
@@ -113,7 +113,7 @@
              sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp LC(RIGHT) LC(LEFT)>;
         };
 
-        // ── Layer 2 — MAC_RAISE  (function keys, symbols) ──────────
+        // ── Layer 2 — M_RAISE  (function keys, symbols) ──────────
 		//
 		// Control (or Ctrl) ⌃ | Option (or Alt) ⌥ | Command (or Cmd) ⌘ | Fn (Function) or Globe
 		//		
@@ -129,7 +129,7 @@
         //             │CTRL │ ALT │GUI  │SPC/L│RET/N│    │BSPC │     │ GUI │ ALT │CTRL │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         mac_raise_layer {
-            display-name = "MAC_RAISE";
+            display-name = "RAISE";
              bindings = <
 				&trans   &none   &none   &none   &none   &none                        &none     &kp DLLR   &kp LPAR   &kp RPAR   &kp MINUS  &trans
 				&trans   &kp F1  &kp F2  &kp F3  &kp F4  &kp F5                       &kp EXCL  &kp AT     &kp HASH   &kp DLLR   &kp PRCNT  &kp CARET
@@ -141,7 +141,7 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
-		// ── Layer 3 — WIN_BASE ────────────────────────────────
+		// ── Layer 3 — WIN ────────────────────────────────
         // ┌─────┬─────┬─────┬─────┬─────┬─────┐                ┌─────┬─────┬─────┬─────┬─────┬─────┐
         // │ ESC │  1  │  2  │  3  │  4  │  5  │                │  6  │  7  │  8  │  9  │  0  │BSPC │
         // ├─────┼─────┼─────┼─────┼─────┼─────┤                ├─────┼─────┼─────┼─────┼─────┼─────┤
@@ -154,7 +154,7 @@
         //             │ GUI │ ALT │CTRL │SPC/L│RET/N│    │BSPC │SPC/R│CTRL │ ALT │ GUI │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         win_base_layer {
-            display-name = "WIN_BASE";
+            display-name = "WIN";
             bindings = <
                 &kp ESC   &kp N1 &kp N2   &kp N3   &kp N4    &kp N5                        &kp N6  &kp N7    &kp N8    &kp N9   &kp N0   &kp BSPC
 				&kp TAB   &kp Q  &kp W    &kp E    &kp R     &kp T                         &kp Y   &kp U     &kp I     &kp O    &kp P    &kp DEL
@@ -165,7 +165,7 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp C_NEXT C_PREV>;
         };
 
-        // ── Layer 4 — WIN_LOWER  (shortcuts, navigation) ─────────────
+        // ── Layer 4 — W_LOW  (shortcuts, navigation) ─────────────
         // ┌─────┬─────┬─────┬─────┬─────┬─────┐                ┌─────┬─────┬─────┬─────┬─────┬─────┐
         // │ ESC │     │ MAC │     │     │     │                │     │     │     │     │  -  │BSPC │
         // ├─────┼─────┼─────┼─────┼─────┼─────┤                ├─────┼─────┼─────┼─────┼─────┼─────┤
@@ -178,9 +178,9 @@
         //             │ GUI │ ALT │CTRL │     │RET/N│    │CBSPC│SPC/R│CTRL │ ALT │ GUI │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         win_lower_layer {
-            display-name = "WIN_LOWER";
+            display-name = "LOWER";
             bindings = <
-				&trans    &none     &tog 3     &none     &none      &none                   		  &none       &none      &none     &none      &kp MINUS  &trans
+				&trans    &none     &tog WIN     &none     &none      &none                   		  &none       &none      &none     &none      &kp MINUS  &trans
 				&trans    &none     &none     &kp PGUP  &none      &none                   		  &none       &kp RC(U)  &kp UP    &none      &none      &trans
 				&none     &kp LC(A) &kp LC(S) &kp PGDN  &kp PSCRN  &none		           		  &kp HOME    &kp LEFT   &kp DOWN  &kp RIGHT  &kp END    &none
 				&trans    &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V)  &trans	&trans	&trans  	  &none       &kp LC(V)  &kp LC(C) &kp LC(X)  &none      &trans
@@ -189,7 +189,7 @@
              sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp LC(RIGHT) LC(LEFT)>;
         };
 
-        // ── Layer 5 — WIN_RAISE  (function keys, symbols) ──────────
+        // ── Layer 5 — W_RAISE  (function keys, symbols) ──────────
 		// ┌─────┬─────┬─────┬─────┬─────┬─────┐                ┌─────┬─────┬─────┬─────┬─────┬─────┐
         // │ ESC │     │     │     │     │     │                │     │  $  │  (  │  )  │  -  │BSPC │
         // ├─────┼─────┼─────┼─────┼─────┼─────┤                ├─────┼─────┼─────┼─────┼─────┼─────┤
@@ -202,7 +202,7 @@
         //             │ GUI │ ALT │CTRL │SPC/L│RET/N│    │BSPC │     │CTRL │ ALT │ GUI │
         //             └─────┴─────┴─────┴─────┴─────┘    └─────┴─────┴─────┴─────┴─────┘
         win_raise_layer {
-            display-name = "WIN_RAISE";
+            display-name = "RAISE";
              bindings = <
 				&trans   &none   &none   &none   &none   &none                        &none     &kp DLLR   &kp LPAR   &kp RPAR   &kp MINUS  &trans
 				&trans   &kp F1  &kp F2  &kp F3  &kp F4  &kp F5                       &kp EXCL  &kp AT     &kp HASH   &kp DLLR   &kp PRCNT  &kp CARET
